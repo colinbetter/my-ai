@@ -1,0 +1,11 @@
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\pest_generator-7519c885c2427d2c.d: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\macros.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\docs.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\generator.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\parse_derive.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\libpest_generator-7519c885c2427d2c.rlib: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\macros.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\docs.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\generator.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\parse_derive.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\libpest_generator-7519c885c2427d2c.rmeta: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\macros.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\docs.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\generator.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\parse_derive.rs
+
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\lib.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\macros.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\docs.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\generator.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\pest_generator-2.8.6\src\parse_derive.rs:

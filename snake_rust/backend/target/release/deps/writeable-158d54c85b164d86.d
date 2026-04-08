@@ -1,0 +1,12 @@
+D:\dev_data\ClaudeCode\snake_rust\backend\target\release\deps\writeable-158d54c85b164d86.d: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\cmp.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\impls.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\ops.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\parts_write_adapter.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\try_writeable.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\release\deps\libwriteable-158d54c85b164d86.rlib: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\cmp.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\impls.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\ops.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\parts_write_adapter.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\try_writeable.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\release\deps\libwriteable-158d54c85b164d86.rmeta: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\cmp.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\impls.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\ops.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\parts_write_adapter.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\try_writeable.rs
+
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\lib.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\cmp.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\impls.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\ops.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\parts_write_adapter.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\writeable-0.6.2\src\try_writeable.rs:

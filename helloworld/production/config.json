@@ -1,0 +1,46 @@
+{
+  "environment": "production",
+  "server": {
+    "port": 9092,
+    "host": "0.0.0.0",
+    "ssl": {
+      "enabled": true,
+      "key": "/path/to/ssl/key.pem",
+      "cert": "/path/to/ssl/cert.pem"
+    },
+    "adminPort": 9000
+  },
+  "database": {
+    "host": "localhost",
+    "port": 5432,
+    "name": "myapp_production",
+    "user": "myapp_user",
+    "password": "changeme"
+  },
+  "redis": {
+    "host": "localhost",
+    "port": 6379,
+    "password": ""
+  },
+  "api": {
+    "baseUrl": "https://api.example.com",
+    "timeout": 30000,
+    "retries": 3
+  },
+  "logging": {
+    "level": "info",
+    "file": "/var/log/myapp/production.log",
+    "maxSize": "100MB",
+    "maxFiles": 10
+  },
+  "security": {
+    "jwtSecret": "changeme-secret-key",
+    "tokenExpiration": "24h",
+    "corsOrigins": ["https://example.com"]
+  },
+  "features": {
+    "enableCache": true,
+    "enableMetrics": true,
+    "maintenanceMode": false
+  }
+}

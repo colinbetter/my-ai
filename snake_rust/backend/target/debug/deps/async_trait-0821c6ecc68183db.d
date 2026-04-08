@@ -1,0 +1,12 @@
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\async_trait-0821c6ecc68183db.d: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\args.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\bound.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\expand.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\lifetime.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\parse.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\receiver.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\verbatim.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\async_trait-0821c6ecc68183db.dll: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\args.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\bound.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\expand.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\lifetime.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\parse.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\receiver.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\verbatim.rs
+
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\lib.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\args.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\bound.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\expand.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\lifetime.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\parse.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\receiver.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\async-trait-0.1.89\src\verbatim.rs:

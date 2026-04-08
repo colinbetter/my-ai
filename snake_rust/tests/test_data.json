@@ -1,0 +1,752 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "testuser_001",
+      "email": "testuser_001@example.com",
+      "password": "TestPass001!",
+      "created_at": "2026-03-14T17:03:53.077466",
+      "highest_score": 253,
+      "total_games": 5
+    },
+    {
+      "id": 2,
+      "username": "testuser_002",
+      "email": "testuser_002@example.com",
+      "password": "TestPass002!",
+      "created_at": "2026-03-02T17:03:53.077513",
+      "highest_score": 247,
+      "total_games": 5
+    },
+    {
+      "id": 3,
+      "username": "testuser_003",
+      "email": "testuser_003@example.com",
+      "password": "TestPass003!",
+      "created_at": "2026-03-18T17:03:53.077532",
+      "highest_score": 185,
+      "total_games": 5
+    },
+    {
+      "id": 4,
+      "username": "testuser_004",
+      "email": "testuser_004@example.com",
+      "password": "TestPass004!",
+      "created_at": "2026-03-05T17:03:53.077541",
+      "highest_score": 160,
+      "total_games": 5
+    },
+    {
+      "id": 5,
+      "username": "testuser_005",
+      "email": "testuser_005@example.com",
+      "password": "TestPass005!",
+      "created_at": "2026-03-15T17:03:53.077549",
+      "highest_score": 217,
+      "total_games": 5
+    },
+    {
+      "id": 6,
+      "username": "testuser_006",
+      "email": "testuser_006@example.com",
+      "password": "TestPass006!",
+      "created_at": "2026-03-05T17:03:53.077556",
+      "highest_score": 191,
+      "total_games": 5
+    },
+    {
+      "id": 7,
+      "username": "testuser_007",
+      "email": "testuser_007@example.com",
+      "password": "TestPass007!",
+      "created_at": "2026-02-17T17:03:53.077574",
+      "highest_score": 259,
+      "total_games": 5
+    },
+    {
+      "id": 8,
+      "username": "testuser_008",
+      "email": "testuser_008@example.com",
+      "password": "TestPass008!",
+      "created_at": "2026-03-06T17:03:53.077581",
+      "highest_score": 252,
+      "total_games": 5
+    },
+    {
+      "id": 9,
+      "username": "testuser_009",
+      "email": "testuser_009@example.com",
+      "password": "TestPass009!",
+      "created_at": "2026-02-20T17:03:53.077587",
+      "highest_score": 168,
+      "total_games": 5
+    },
+    {
+      "id": 10,
+      "username": "testuser_010",
+      "email": "testuser_010@example.com",
+      "password": "TestPass010!",
+      "created_at": "2026-03-15T17:03:53.077594",
+      "highest_score": 187,
+      "total_games": 5
+    }
+  ],
+  "scores": [
+    {
+      "id": 2,
+      "user_id": 1,
+      "username": "testuser_001",
+      "score": 253,
+      "created_at": "2026-03-12T18:58:53.077627"
+    },
+    {
+      "id": 4,
+      "user_id": 1,
+      "username": "testuser_001",
+      "score": 248,
+      "created_at": "2026-03-14T06:45:53.077647"
+    },
+    {
+      "id": 5,
+      "user_id": 1,
+      "username": "testuser_001",
+      "score": 214,
+      "created_at": "2026-03-15T16:20:53.077655"
+    },
+    {
+      "id": 3,
+      "user_id": 1,
+      "username": "testuser_001",
+      "score": 198,
+      "created_at": "2026-03-18T00:14:53.077638"
+    },
+    {
+      "id": 1,
+      "user_id": 1,
+      "username": "testuser_001",
+      "score": 194,
+      "created_at": "2026-03-12T05:51:53.077605"
+    },
+    {
+      "id": 9,
+      "user_id": 2,
+      "username": "testuser_002",
+      "score": 247,
+      "created_at": "2026-03-12T14:45:53.077700"
+    },
+    {
+      "id": 7,
+      "user_id": 2,
+      "username": "testuser_002",
+      "score": 197,
+      "created_at": "2026-03-16T12:04:53.077685"
+    },
+    {
+      "id": 8,
+      "user_id": 2,
+      "username": "testuser_002",
+      "score": 197,
+      "created_at": "2026-03-19T00:42:53.077693"
+    },
+    {
+      "id": 10,
+      "user_id": 2,
+      "username": "testuser_002",
+      "score": 197,
+      "created_at": "2026-03-13T13:25:53.077707"
+    },
+    {
+      "id": 6,
+      "user_id": 2,
+      "username": "testuser_002",
+      "score": 141,
+      "created_at": "2026-03-16T05:08:53.077678"
+    },
+    {
+      "id": 15,
+      "user_id": 3,
+      "username": "testuser_003",
+      "score": 185,
+      "created_at": "2026-03-18T23:01:53.077749"
+    },
+    {
+      "id": 14,
+      "user_id": 3,
+      "username": "testuser_003",
+      "score": 121,
+      "created_at": "2026-03-12T11:32:53.077742"
+    },
+    {
+      "id": 12,
+      "user_id": 3,
+      "username": "testuser_003",
+      "score": 115,
+      "created_at": "2026-03-13T22:40:53.077728"
+    },
+    {
+      "id": 13,
+      "user_id": 3,
+      "username": "testuser_003",
+      "score": 115,
+      "created_at": "2026-03-17T23:23:53.077735"
+    },
+    {
+      "id": 11,
+      "user_id": 3,
+      "username": "testuser_003",
+      "score": 78,
+      "created_at": "2026-03-17T08:01:53.077721"
+    },
+    {
+      "id": 19,
+      "user_id": 4,
+      "username": "testuser_004",
+      "score": 160,
+      "created_at": "2026-03-12T03:51:53.077786"
+    },
+    {
+      "id": 17,
+      "user_id": 4,
+      "username": "testuser_004",
+      "score": 146,
+      "created_at": "2026-03-14T17:12:53.077768"
+    },
+    {
+      "id": 20,
+      "user_id": 4,
+      "username": "testuser_004",
+      "score": 129,
+      "created_at": "2026-03-15T07:45:53.077793"
+    },
+    {
+      "id": 18,
+      "user_id": 4,
+      "username": "testuser_004",
+      "score": 110,
+      "created_at": "2026-03-18T20:31:53.077775"
+    },
+    {
+      "id": 16,
+      "user_id": 4,
+      "username": "testuser_004",
+      "score": 68,
+      "created_at": "2026-03-15T13:40:53.077761"
+    },
+    {
+      "id": 24,
+      "user_id": 5,
+      "username": "testuser_005",
+      "score": 217,
+      "created_at": "2026-03-19T13:36:53.077825"
+    },
+    {
+      "id": 22,
+      "user_id": 5,
+      "username": "testuser_005",
+      "score": 204,
+      "created_at": "2026-03-12T16:22:53.077810"
+    },
+    {
+      "id": 25,
+      "user_id": 5,
+      "username": "testuser_005",
+      "score": 189,
+      "created_at": "2026-03-18T17:37:53.077832"
+    },
+    {
+      "id": 23,
+      "user_id": 5,
+      "username": "testuser_005",
+      "score": 179,
+      "created_at": "2026-03-11T22:36:53.077818"
+    },
+    {
+      "id": 21,
+      "user_id": 5,
+      "username": "testuser_005",
+      "score": 115,
+      "created_at": "2026-03-19T08:02:53.077803"
+    },
+    {
+      "id": 30,
+      "user_id": 6,
+      "username": "testuser_006",
+      "score": 191,
+      "created_at": "2026-03-13T12:18:53.077870"
+    },
+    {
+      "id": 29,
+      "user_id": 6,
+      "username": "testuser_006",
+      "score": 183,
+      "created_at": "2026-03-12T20:49:53.077863"
+    },
+    {
+      "id": 28,
+      "user_id": 6,
+      "username": "testuser_006",
+      "score": 121,
+      "created_at": "2026-03-14T18:28:53.077856"
+    },
+    {
+      "id": 26,
+      "user_id": 6,
+      "username": "testuser_006",
+      "score": 73,
+      "created_at": "2026-03-15T05:25:53.077841"
+    },
+    {
+      "id": 27,
+      "user_id": 6,
+      "username": "testuser_006",
+      "score": 72,
+      "created_at": "2026-03-17T08:33:53.077849"
+    },
+    {
+      "id": 34,
+      "user_id": 7,
+      "username": "testuser_007",
+      "score": 259,
+      "created_at": "2026-03-12T11:06:53.077900"
+    },
+    {
+      "id": 35,
+      "user_id": 7,
+      "username": "testuser_007",
+      "score": 216,
+      "created_at": "2026-03-18T08:19:53.077907"
+    },
+    {
+      "id": 33,
+      "user_id": 7,
+      "username": "testuser_007",
+      "score": 213,
+      "created_at": "2026-03-18T02:18:53.077893"
+    },
+    {
+      "id": 31,
+      "user_id": 7,
+      "username": "testuser_007",
+      "score": 211,
+      "created_at": "2026-03-14T01:55:53.077880"
+    },
+    {
+      "id": 32,
+      "user_id": 7,
+      "username": "testuser_007",
+      "score": 208,
+      "created_at": "2026-03-11T23:26:53.077886"
+    },
+    {
+      "id": 39,
+      "user_id": 8,
+      "username": "testuser_008",
+      "score": 252,
+      "created_at": "2026-03-14T15:56:53.077942"
+    },
+    {
+      "id": 38,
+      "user_id": 8,
+      "username": "testuser_008",
+      "score": 248,
+      "created_at": "2026-03-13T19:50:53.077935"
+    },
+    {
+      "id": 37,
+      "user_id": 8,
+      "username": "testuser_008",
+      "score": 192,
+      "created_at": "2026-03-14T01:18:53.077928"
+    },
+    {
+      "id": 40,
+      "user_id": 8,
+      "username": "testuser_008",
+      "score": 183,
+      "created_at": "2026-03-16T08:07:53.077949"
+    },
+    {
+      "id": 36,
+      "user_id": 8,
+      "username": "testuser_008",
+      "score": 142,
+      "created_at": "2026-03-18T14:30:53.077921"
+    },
+    {
+      "id": 42,
+      "user_id": 9,
+      "username": "testuser_009",
+      "score": 168,
+      "created_at": "2026-03-12T07:36:53.077967"
+    },
+    {
+      "id": 44,
+      "user_id": 9,
+      "username": "testuser_009",
+      "score": 142,
+      "created_at": "2026-03-13T19:18:53.077983"
+    },
+    {
+      "id": 45,
+      "user_id": 9,
+      "username": "testuser_009",
+      "score": 139,
+      "created_at": "2026-03-16T07:41:53.077990"
+    },
+    {
+      "id": 43,
+      "user_id": 9,
+      "username": "testuser_009",
+      "score": 117,
+      "created_at": "2026-03-15T14:08:53.077973"
+    },
+    {
+      "id": 41,
+      "user_id": 9,
+      "username": "testuser_009",
+      "score": 102,
+      "created_at": "2026-03-12T17:52:53.077960"
+    },
+    {
+      "id": 50,
+      "user_id": 10,
+      "username": "testuser_010",
+      "score": 187,
+      "created_at": "2026-03-14T20:19:53.078027"
+    },
+    {
+      "id": 46,
+      "user_id": 10,
+      "username": "testuser_010",
+      "score": 170,
+      "created_at": "2026-03-17T04:10:53.078000"
+    },
+    {
+      "id": 48,
+      "user_id": 10,
+      "username": "testuser_010",
+      "score": 143,
+      "created_at": "2026-03-14T07:00:53.078013"
+    },
+    {
+      "id": 47,
+      "user_id": 10,
+      "username": "testuser_010",
+      "score": 137,
+      "created_at": "2026-03-17T15:26:53.078006"
+    },
+    {
+      "id": 49,
+      "user_id": 10,
+      "username": "testuser_010",
+      "score": 101,
+      "created_at": "2026-03-14T09:39:53.078020"
+    }
+  ],
+  "leaderboard": [
+    {
+      "rank": 1,
+      "user_id": 7,
+      "username": "testuser_007",
+      "score": 259,
+      "submitted_at": "2026-03-12T11:06:53.077900"
+    },
+    {
+      "rank": 2,
+      "user_id": 1,
+      "username": "testuser_001",
+      "score": 253,
+      "submitted_at": "2026-03-12T18:58:53.077627"
+    },
+    {
+      "rank": 3,
+      "user_id": 8,
+      "username": "testuser_008",
+      "score": 252,
+      "submitted_at": "2026-03-14T15:56:53.077942"
+    },
+    {
+      "rank": 4,
+      "user_id": 1,
+      "username": "testuser_001",
+      "score": 248,
+      "submitted_at": "2026-03-14T06:45:53.077647"
+    },
+    {
+      "rank": 5,
+      "user_id": 8,
+      "username": "testuser_008",
+      "score": 248,
+      "submitted_at": "2026-03-13T19:50:53.077935"
+    },
+    {
+      "rank": 6,
+      "user_id": 2,
+      "username": "testuser_002",
+      "score": 247,
+      "submitted_at": "2026-03-12T14:45:53.077700"
+    },
+    {
+      "rank": 7,
+      "user_id": 5,
+      "username": "testuser_005",
+      "score": 217,
+      "submitted_at": "2026-03-19T13:36:53.077825"
+    },
+    {
+      "rank": 8,
+      "user_id": 7,
+      "username": "testuser_007",
+      "score": 216,
+      "submitted_at": "2026-03-18T08:19:53.077907"
+    },
+    {
+      "rank": 9,
+      "user_id": 1,
+      "username": "testuser_001",
+      "score": 214,
+      "submitted_at": "2026-03-15T16:20:53.077655"
+    },
+    {
+      "rank": 10,
+      "user_id": 7,
+      "username": "testuser_007",
+      "score": 213,
+      "submitted_at": "2026-03-18T02:18:53.077893"
+    },
+    {
+      "rank": 11,
+      "user_id": 7,
+      "username": "testuser_007",
+      "score": 211,
+      "submitted_at": "2026-03-14T01:55:53.077880"
+    },
+    {
+      "rank": 12,
+      "user_id": 7,
+      "username": "testuser_007",
+      "score": 208,
+      "submitted_at": "2026-03-11T23:26:53.077886"
+    },
+    {
+      "rank": 13,
+      "user_id": 5,
+      "username": "testuser_005",
+      "score": 204,
+      "submitted_at": "2026-03-12T16:22:53.077810"
+    },
+    {
+      "rank": 14,
+      "user_id": 1,
+      "username": "testuser_001",
+      "score": 198,
+      "submitted_at": "2026-03-18T00:14:53.077638"
+    },
+    {
+      "rank": 15,
+      "user_id": 2,
+      "username": "testuser_002",
+      "score": 197,
+      "submitted_at": "2026-03-16T12:04:53.077685"
+    },
+    {
+      "rank": 16,
+      "user_id": 2,
+      "username": "testuser_002",
+      "score": 197,
+      "submitted_at": "2026-03-19T00:42:53.077693"
+    },
+    {
+      "rank": 17,
+      "user_id": 2,
+      "username": "testuser_002",
+      "score": 197,
+      "submitted_at": "2026-03-13T13:25:53.077707"
+    },
+    {
+      "rank": 18,
+      "user_id": 1,
+      "username": "testuser_001",
+      "score": 194,
+      "submitted_at": "2026-03-12T05:51:53.077605"
+    },
+    {
+      "rank": 19,
+      "user_id": 8,
+      "username": "testuser_008",
+      "score": 192,
+      "submitted_at": "2026-03-14T01:18:53.077928"
+    },
+    {
+      "rank": 20,
+      "user_id": 6,
+      "username": "testuser_006",
+      "score": 191,
+      "submitted_at": "2026-03-13T12:18:53.077870"
+    }
+  ],
+  "api_examples": {
+    "register_success": {
+      "method": "POST",
+      "endpoint": "/api/register",
+      "request": {
+        "username": "newuser",
+        "email": "newuser@example.com",
+        "password": "NewPass123!"
+      },
+      "response": {
+        "success": true,
+        "data": {
+          "user": {
+            "id": 999,
+            "username": "newuser",
+            "email": "newuser@example.com",
+            "created_at": "2026-03-19T17:03:53.078079"
+          },
+          "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+        },
+        "message": "注册成功"
+      }
+    },
+    "login_success": {
+      "method": "POST",
+      "endpoint": "/api/login",
+      "request": {
+        "username": "testuser_001",
+        "password": "TestPass001!"
+      },
+      "response": {
+        "success": true,
+        "data": {
+          "user": {
+            "id": 1,
+            "username": "testuser_001",
+            "email": "testuser_001@example.com",
+            "password": "TestPass001!",
+            "created_at": "2026-03-14T17:03:53.077466",
+            "highest_score": 253,
+            "total_games": 5
+          },
+          "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+        },
+        "message": "登录成功"
+      }
+    },
+    "submit_score": {
+      "method": "POST",
+      "endpoint": "/api/scores",
+      "request": {
+        "score": 250
+      },
+      "response": {
+        "success": true,
+        "data": {
+          "score": {
+            "id": 9999,
+            "user_id": 1,
+            "score": 250,
+            "rank": 5,
+            "created_at": "2026-03-19T17:03:53.078086"
+          },
+          "is_new_high_score": true,
+          "previous_high_score": 200
+        },
+        "message": "分数提交成功"
+      }
+    },
+    "leaderboard": {
+      "method": "GET",
+      "endpoint": "/api/leaderboard?limit=10",
+      "response": {
+        "success": true,
+        "data": {
+          "leaderboard": [
+            {
+              "rank": 1,
+              "user_id": 7,
+              "username": "testuser_007",
+              "score": 259,
+              "submitted_at": "2026-03-12T11:06:53.077900"
+            },
+            {
+              "rank": 2,
+              "user_id": 1,
+              "username": "testuser_001",
+              "score": 253,
+              "submitted_at": "2026-03-12T18:58:53.077627"
+            },
+            {
+              "rank": 3,
+              "user_id": 8,
+              "username": "testuser_008",
+              "score": 252,
+              "submitted_at": "2026-03-14T15:56:53.077942"
+            },
+            {
+              "rank": 4,
+              "user_id": 1,
+              "username": "testuser_001",
+              "score": 248,
+              "submitted_at": "2026-03-14T06:45:53.077647"
+            },
+            {
+              "rank": 5,
+              "user_id": 8,
+              "username": "testuser_008",
+              "score": 248,
+              "submitted_at": "2026-03-13T19:50:53.077935"
+            },
+            {
+              "rank": 6,
+              "user_id": 2,
+              "username": "testuser_002",
+              "score": 247,
+              "submitted_at": "2026-03-12T14:45:53.077700"
+            },
+            {
+              "rank": 7,
+              "user_id": 5,
+              "username": "testuser_005",
+              "score": 217,
+              "submitted_at": "2026-03-19T13:36:53.077825"
+            },
+            {
+              "rank": 8,
+              "user_id": 7,
+              "username": "testuser_007",
+              "score": 216,
+              "submitted_at": "2026-03-18T08:19:53.077907"
+            },
+            {
+              "rank": 9,
+              "user_id": 1,
+              "username": "testuser_001",
+              "score": 214,
+              "submitted_at": "2026-03-15T16:20:53.077655"
+            },
+            {
+              "rank": 10,
+              "user_id": 7,
+              "username": "testuser_007",
+              "score": 213,
+              "submitted_at": "2026-03-18T02:18:53.077893"
+            }
+          ],
+          "pagination": {
+            "total": 50,
+            "limit": 10,
+            "offset": 0,
+            "has_more": true
+          }
+        }
+      }
+    }
+  },
+  "generated_at": "2026-03-19T17:03:53.078094",
+  "stats": {
+    "total_users": 10,
+    "total_scores": 50,
+    "top_score": 259,
+    "average_score": 167.74
+  }
+}

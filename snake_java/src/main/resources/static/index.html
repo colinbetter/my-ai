@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>贪吃蛇 - 网页版</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-wrap">
+    <h1>贪吃蛇</h1>
+    <div class="hud">
+      <div>分数: <span id="score">0</span></div>
+      <div>速度: <span id="speed">1</span></div>
+    </div>
+    <canvas id="game" width="600" height="600" aria-label="贪吃蛇游戏画布"></canvas>
+    <div class="controls">
+      <button id="startBtn">开始</button>
+      <button id="pauseBtn">暂停</button>
+      <button id="restartBtn">重新开始</button>
+    </div>
+    <p class="hint">使用方向键或WASD控制，按空格暂停/恢复。</p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

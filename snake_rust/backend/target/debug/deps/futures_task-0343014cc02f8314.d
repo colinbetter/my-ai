@@ -1,0 +1,11 @@
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\futures_task-0343014cc02f8314.d: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\spawn.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\arc_wake.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\waker.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\waker_ref.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\future_obj.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\noop_waker.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\libfutures_task-0343014cc02f8314.rmeta: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\spawn.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\arc_wake.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\waker.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\waker_ref.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\future_obj.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\noop_waker.rs
+
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\lib.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\spawn.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\arc_wake.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\waker.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\waker_ref.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\future_obj.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-task-0.3.32\src\noop_waker.rs:

@@ -1,0 +1,11 @@
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\getrandom-1ce892e632f4ca92.d: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\backends.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\error.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\util.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\error_std_impls.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\../README.md C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\backends\windows.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\libgetrandom-1ce892e632f4ca92.rmeta: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\backends.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\error.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\util.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\error_std_impls.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\../README.md C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\backends\windows.rs
+
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\lib.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\backends.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\error.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\util.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\error_std_impls.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\../README.md:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\getrandom-0.3.4\src\backends\windows.rs:

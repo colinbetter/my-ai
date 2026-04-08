@@ -1,0 +1,11 @@
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\convert_case-1ccf842c0639ff3b.d: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\boundary.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\case.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\converter.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\pattern.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\libconvert_case-1ccf842c0639ff3b.rlib: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\boundary.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\case.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\converter.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\pattern.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\libconvert_case-1ccf842c0639ff3b.rmeta: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\boundary.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\case.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\converter.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\pattern.rs
+
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\lib.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\boundary.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\case.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\converter.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\convert_case-0.10.0\src\pattern.rs:

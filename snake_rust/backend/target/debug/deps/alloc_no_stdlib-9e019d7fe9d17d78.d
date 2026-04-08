@@ -1,0 +1,10 @@
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\alloc_no_stdlib-9e019d7fe9d17d78.d: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\allocated_memory\mod.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\allocated_memory\index_macro.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\stack_allocator.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\allocated_stack_memory.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\init.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\liballoc_no_stdlib-9e019d7fe9d17d78.rmeta: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\allocated_memory\mod.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\allocated_memory\index_macro.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\stack_allocator.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\allocated_stack_memory.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\init.rs
+
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\lib.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\allocated_memory\mod.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\allocated_memory\index_macro.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\stack_allocator.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\allocated_stack_memory.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\alloc-no-stdlib-2.0.4\src\init.rs:

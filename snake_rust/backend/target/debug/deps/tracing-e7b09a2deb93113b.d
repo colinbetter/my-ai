@@ -1,0 +1,12 @@
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\tracing-e7b09a2deb93113b.d: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\macros.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\dispatcher.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\field.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\instrument.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\level_filters.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\span.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\subscriber.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\libtracing-e7b09a2deb93113b.rmeta: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\macros.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\dispatcher.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\field.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\instrument.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\level_filters.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\span.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\subscriber.rs
+
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\lib.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\macros.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\dispatcher.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\field.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\instrument.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\level_filters.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\span.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-0.1.44\src\subscriber.rs:

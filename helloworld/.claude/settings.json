@@ -1,0 +1,29 @@
+{
+  "hooks": {
+     "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/pre-protect-production.py",
+            "timeout": 100
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/post-write-hello.py",
+            "timeout": 100
+          }
+        ]
+      }
+    ]
+   
+  }
+}

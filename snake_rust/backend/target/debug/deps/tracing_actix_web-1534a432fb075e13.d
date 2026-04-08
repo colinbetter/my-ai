@@ -1,0 +1,10 @@
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\tracing_actix_web-1534a432fb075e13.d: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\middleware.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\request_id.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\root_span.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\root_span_builder.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\root_span_macro.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\libtracing_actix_web-1534a432fb075e13.rmeta: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\middleware.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\request_id.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\root_span.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\root_span_builder.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\root_span_macro.rs
+
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\lib.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\middleware.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\request_id.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\root_span.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\root_span_builder.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\tracing-actix-web-0.7.21\src\root_span_macro.rs:

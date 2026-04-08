@@ -1,0 +1,12 @@
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\ahash-db2031e37970c33e.d: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\convert.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\fallback_hash.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\operations.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\random_state.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\specialize.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\hash_map.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\hash_set.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\libahash-db2031e37970c33e.rmeta: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\convert.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\fallback_hash.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\operations.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\random_state.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\specialize.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\hash_map.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\hash_set.rs
+
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\lib.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\convert.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\fallback_hash.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\operations.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\random_state.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\specialize.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\hash_map.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\ahash-0.8.12\src\hash_set.rs:

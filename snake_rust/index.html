@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNAKE · Arcade Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @font-face {
+            font-family: 'Press Start 2P';
+            src: url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        body {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a0e27 0%, #16213e 50%, #0f3460 100%);
+            font-family: 'Press Start 2P', cursive;
+            color: #00ff88;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(0, 255, 136, 0.03),
+                    rgba(0, 255, 136, 0.03) 1px,
+                    transparent 1px,
+                    transparent 2px
+                );
+            pointer-events: none;
+            animation: scanlines 8s linear infinite;
+        }
+
+        @keyframes scanlines {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(10px); }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            color: #00ff88;
+            text-shadow: 
+                0 0 10px #00ff88,
+                0 0 20px #00ff44,
+                0 0 30px #ffff00,
+                3px 3px 0px #ff006e;
+            letter-spacing: 3px;
+            animation: titleGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff44, 0 0 30px #ffff00, 3px 3px 0px #ff006e; }
+            50% { text-shadow: 0 0 20px #00ff88, 0 0 40px #00ff44, 0 0 60px #ffff00, 3px 3px 0px #ff006e; }
+        }
+
+        .game-wrapper {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .game-board {
+            position: relative;
+            background: #0a0e27;
+            border: 4px solid #00ff88;
+            box-shadow: 
+                0 0 20px #00ff88,
+                inset 0 0 20px rgba(0, 255, 136, 0.1),
+                0 0 40px #ff006e;
+            animation: boardGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes boardGlow {
+            0%, 100% { box-shadow: 0 0 20px #00ff88, inset 0 0 20px rgba(0, 255, 136, 0.1), 0 0 40px #ff006e; }
+            50% { box-shadow: 0 0 30px #00ff88, inset 0 0 30px rgba(0, 255, 136, 0.2), 0 0 60px #ff006e; }
+        }
+
+        canvas {
+            display: block;
+            background: #0a0e27;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            min-width: 200px;
+        }
+
+        .stat-box {
+            background: rgba(0, 255, 136, 0.1);
+            border: 3px solid #00ff88;
+            padding: 1rem;
+            text-align: left;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            animation: statPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes statPulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(0, 255, 136, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.8); }
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: #00ccff;
+            opacity: 0.8;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            color: #00ff88;
+            text-shadow: 0 0 10px #00ff88;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: rgba(0, 255, 136, 0.05);
+            border: 3px solid #00ff88;
+            padding: 1rem;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .controls-title {
+            font-size: 0.7rem;
+            color: #00ccff;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .control-item {
+            font-size: 0.6rem;
+            color: #00ff88;
+            text-align: left;
+        }
+
+        .key {
+            display: inline-block;
+            background: #ff006e;
+            color: #fff;
+            padding: 0.2rem 0.4rem;
+            margin-right: 0.3rem;
+            font-weight: bold;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        button {
+            flex: 1;
+            padding: 1rem;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            background: #ff006e;
+            color: #fff;
+            border: 3px solid #00ff88;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 #cc005a;
+            position: relative;
+            top: 0;
+        }
+
+        button:hover {
+            background: #ff3385;
+            box-shadow: 0 6px 0 #cc005a;
+            top: -2px;
+        }
+
+        button:active {
+            top: 4px;
+            box-shadow: 0 0 0 #cc005a;
+        }
+
+        .game-over-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 14, 39, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .game-over-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .game-over-text {
+            font-size: 1.5rem;
+            color: #ff006e;
+            text-shadow: 0 0 10px #ff006e;
+            animation: pulse 0.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .final-score {
+            font-size: 1rem;
+            color: #00ff88;
+            text-shadow: 0 0 10px #00ff88;
+            margin-bottom: 1rem;
+        }
+
+        .game-over-message {
+            font-size: 0.7rem;
+            padding: 0.8rem;
+            text-align: center;
+            border: 2px solid transparent;
+            margin: 1rem 0;
+            display: none;
+            max-width: 300px;
+        }
+
+        .game-over-message.success {
+            display: block;
+            color: #00ff88;
+            border-color: #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .game-over-message.error {
+            display: block;
+            color: #ff006e;
+            border-color: #ff006e;
+            background: rgba(255, 0, 110, 0.1);
+        }
+
+        .game-over-message.info {
+            display: block;
+            color: #00ccff;
+            border-color: #00ccff;
+            background: rgba(0, 204, 255, 0.1);
+        }
+
+        /* Header and User Info */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .user-info {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .user-profile {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid #00ff88;
+            border-radius: 4px;
+        }
+
+        .username-display {
+            font-size: 0.7rem;
+            color: #00ff88;
+            text-shadow: 0 0 5px #00ff88;
+            margin-bottom: 0.3rem;
+        }
+
+        .user-score {
+            font-size: 0.6rem;
+            color: #00ccff;
+        }
+
+        .user-score span {
+            color: #ff006e;
+            font-weight: bold;
+        }
+
+        .auth-btn {
+            padding: 0.5rem 1rem;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.6rem;
+            background: transparent;
+            color: #00ff88;
+            border: 2px solid #00ff88;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .auth-btn:hover {
+            background: rgba(0, 255, 136, 0.1);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.6);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 14, 39, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: #0a0e27;
+            border: 4px solid #00ff88;
+            box-shadow:
+                0 0 30px #00ff88,
+                inset 0 0 20px rgba(0, 255, 136, 0.1),
+                0 0 50px #ff006e;
+            padding: 2rem;
+            min-width: 400px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: boardGlow 3s ease-in-out infinite;
+        }
+
+        .leaderboard-modal {
+            min-width: 600px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #00ff88;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            color: #00ff88;
+            text-shadow: 0 0 10px #00ff88;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: #ff006e;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            transform: scale(1.2);
+            color: #ff3385;
+        }
+
+        /* Auth Tabs */
+        .auth-tabs, .leaderboard-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 0.8rem;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.6rem;
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ccff;
+            border: 2px solid #00ccff;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: #00ccff;
+            color: #0a0e27;
+            box-shadow: 0 0 15px #00ccff;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(0, 255, 136, 0.2);
+        }
+
+        /* Auth Forms */
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.6rem;
+            color: #00ccff;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            background: rgba(0, 255, 136, 0.05);
+            border: 2px solid #00ff88;
+            color: #00ff88;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus {
+            box-shadow: 0 0 15px #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            background: #ff006e;
+            color: #fff;
+            border: 3px solid #00ff88;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 #cc005a;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: #ff3385;
+            box-shadow: 0 6px 0 #cc005a;
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #cc005a;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 4px 0 #cc005a;
+        }
+
+        .submit-btn:disabled:hover {
+            background: #ff006e;
+            transform: none;
+            box-shadow: 0 4px 0 #cc005a;
+        }
+
+        .loading {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .auth-message {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            font-size: 0.6rem;
+            text-align: center;
+            border: 2px solid transparent;
+            display: none;
+        }
+
+        .auth-message.success {
+            display: block;
+            color: #00ff88;
+            border-color: #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .auth-message.error {
+            display: block;
+            color: #ff006e;
+            border-color: #ff006e;
+            background: rgba(255, 0, 110, 0.1);
+        }
+
+        /* Leaderboard Styles */
+        .leaderboard-header-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .refresh-btn {
+            background: transparent;
+            border: 2px solid #00ccff;
+            color: #00ccff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .refresh-btn:hover {
+            background: rgba(0, 204, 255, 0.1);
+            transform: rotate(180deg);
+        }
+
+        .refresh-btn:active {
+            transform: rotate(360deg);
+        }
+
+        .leaderboard-content {
+            margin-bottom: 1.5rem;
+        }
+
+        .leaderboard-list {
+            background: rgba(0, 255, 136, 0.05);
+            border: 2px solid #00ff88;
+        }
+
+        .leaderboard-header {
+            display: grid;
+            grid-template-columns: 80px 1fr 100px 100px 120px;
+            padding: 0.8rem;
+            background: rgba(0, 255, 136, 0.1);
+            border-bottom: 2px solid #00ff88;
+            font-size: 0.6rem;
+            color: #00ccff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .leaderboard-body {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        #personalLeaderboard .leaderboard-header,
+        #personalLeaderboard .leaderboard-row {
+            grid-template-columns: 80px 100px 100px 120px;
+        }
+
+        .snake-length {
+            padding: 0 0.5rem;
+            text-align: center;
+        }
+
+        .leaderboard-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 100px 100px 120px;
+            padding: 0.8rem;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+            font-size: 0.7rem;
+            color: #00ff88;
+        }
+
+        .leaderboard-row:nth-child(odd) {
+            background: rgba(0, 255, 136, 0.02);
+        }
+
+        .leaderboard-row.highlight {
+            background: rgba(255, 0, 110, 0.1);
+            border-left: 3px solid #ff006e;
+        }
+
+        .leaderboard-row.rank-top-1 {
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.1), rgba(0, 255, 136, 0.05));
+            border-left: 3px solid #ffd700;
+        }
+
+        .leaderboard-row.rank-top-2 {
+            background: linear-gradient(90deg, rgba(192, 192, 192, 0.1), rgba(0, 255, 136, 0.05));
+            border-left: 3px solid #c0c0c0;
+        }
+
+        .leaderboard-row.rank-top-3 {
+            background: linear-gradient(90deg, rgba(205, 127, 50, 0.1), rgba(0, 255, 136, 0.05));
+            border-left: 3px solid #cd7f32;
+        }
+
+        .rank-top-1 .rank {
+            color: #ffd700;
+            font-size: 1.2em;
+        }
+
+        .rank-top-2 .rank {
+            color: #c0c0c0;
+            font-size: 1.1em;
+        }
+
+        .rank-top-3 .rank {
+            color: #cd7f32;
+            font-size: 1.1em;
+        }
+
+        .rank, .username, .score, .date {
+            padding: 0 0.5rem;
+        }
+
+        .rank {
+            font-weight: bold;
+            color: #ff006e;
+        }
+
+        .leaderboard-stats {
+            display: flex;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #00ff88;
+        }
+
+        .stat-item {
+            flex: 1;
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid #00ff88;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-item .stat-label {
+            font-size: 0.6rem;
+            color: #00ccff;
+            opacity: 0.8;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .stat-item .stat-value {
+            font-size: 1.2rem;
+            color: #00ff88;
+            text-shadow: 0 0 10px #00ff88;
+        }
+
+        @media (max-width: 1024px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .title {
+                font-size: 1.8rem;
+            }
+
+            .modal {
+                min-width: 90%;
+                padding: 1rem;
+            }
+
+            .leaderboard-modal {
+                min-width: 90%;
+            }
+
+            .leaderboard-header,
+            .leaderboard-row {
+                grid-template-columns: 60px 1fr 80px 80px 100px;
+                font-size: 0.5rem;
+            }
+
+            .game-wrapper {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .sidebar {
+                min-width: 100%;
+                flex-direction: row;
+                gap: 1rem;
+            }
+
+            .stat-box, .controls {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .leaderboard-header,
+            .leaderboard-row {
+                grid-template-columns: 50px 1fr 70px 70px 90px;
+                font-size: 0.5rem;
+                padding: 0.5rem;
+            }
+
+            .leaderboard-stats {
+                flex-direction: column;
+            }
+
+            .auth-tabs, .leaderboard-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">▶ SNAKE ◀</div>
+            <div class="user-info" id="userInfo">
+                <button id="loginBtn" class="auth-btn">LOGIN</button>
+                <button id="leaderboardBtn" class="auth-btn">LEADERBOARD</button>
+            </div>
+        </div>
+        
+        <div class="game-wrapper">
+            <div class="game-board">
+                <canvas id="gameCanvas" width="320" height="320"></canvas>
+                <div class="game-over-overlay" id="gameOverOverlay">
+                    <div class="game-over-text">GAME OVER</div>
+                    <div class="final-score">FINAL SCORE: <span id="finalScore">0</span></div>
+                    <div class="game-over-message" id="gameOverMessage"></div>
+                    <div class="button-group" style="margin-top: 1rem;">
+                        <button id="playAgainBtn" class="auth-btn">PLAY AGAIN</button>
+                        <button id="viewLeaderboardBtn" class="auth-btn">LEADERBOARD</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="stat-box">
+                    <div class="stat-label">Current Score</div>
+                    <div class="stat-value" id="scoreDisplay">0</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-label">Snake Length</div>
+                    <div class="stat-value" id="lengthDisplay">1</div>
+                </div>
+
+                <div class="controls">
+                    <div class="controls-title">Controls</div>
+                    <div class="control-item"><span class="key">↑↓←→</span> Move</div>
+                    <div class="control-item"><span class="key">WASD</span> Move</div>
+                    <div class="control-item"><span class="key">SPACE</span> Start/Reset</div>
+                    <div class="button-group">
+                        <button id="startBtn">Start</button>
+                        <button id="resetBtn">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">LOGIN</div>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-content">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">LOGIN</button>
+                    <button class="tab-btn" data-tab="register">REGISTER</button>
+                </div>
+
+                <form id="loginForm" class="auth-form active">
+                    <div class="form-group">
+                        <label for="loginUsername">EMAIL</label>
+                        <input type="email" id="loginUsername" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">PASSWORD</label>
+                        <input type="password" id="loginPassword" required placeholder="••••••">
+                    </div>
+                    <button type="submit" class="submit-btn">LOGIN</button>
+                </form>
+
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="registerUsername">USERNAME</label>
+                        <input type="text" id="registerUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">EMAIL</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">PASSWORD</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">CONFIRM PASSWORD</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+                    <button type="submit" class="submit-btn">REGISTER</button>
+                </form>
+
+                <div class="auth-message" id="authMessage"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div class="modal-overlay" id="leaderboardModal">
+        <div class="modal leaderboard-modal">
+            <div class="modal-header">
+                <div class="modal-title">LEADERBOARD</div>
+                <button class="modal-close" id="closeLeaderboard">&times;</button>
+            </div>
+            <div class="modal-content">
+                <div class="leaderboard-header-controls">
+                    <div class="leaderboard-tabs">
+                        <button class="tab-btn active" data-board="global">GLOBAL</button>
+                        <button class="tab-btn" data-board="personal">PERSONAL</button>
+                    </div>
+                    <button id="refreshLeaderboard" class="refresh-btn" title="Refresh">↻</button>
+                </div>
+
+                <div class="leaderboard-content">
+                    <div class="leaderboard-list" id="globalLeaderboard">
+                        <div class="leaderboard-header">
+                            <div class="rank">RANK</div>
+                            <div class="username">USERNAME</div>
+                            <div class="score">SCORE</div>
+                            <div class="snake-length">LENGTH</div>
+                            <div class="date">DATE</div>
+                        </div>
+                        <div class="leaderboard-body" id="globalScores">
+                            <!-- Scores will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="leaderboard-list" id="personalLeaderboard" style="display: none;">
+                        <div class="leaderboard-header">
+                            <div class="rank">RANK</div>
+                            <div class="score">SCORE</div>
+                            <div class="snake-length">LENGTH</div>
+                            <div class="date">DATE</div>
+                        </div>
+                        <div class="leaderboard-body" id="personalScores">
+                            <!-- Personal scores will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leaderboard-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">YOUR RANK</div>
+                        <div class="stat-value" id="userRank">-</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">BEST SCORE</div>
+                        <div class="stat-value" id="userBestScore">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import init, { SnakeGame, Direction } from './pkg/snake_game.js';
+
+        // Auth and UI State Management
+        class AuthManager {
+            constructor() {
+                this.currentUser = null;
+                this.token = null;
+                this.loadAuthState();
+            }
+
+            loadAuthState() {
+                const savedUser = localStorage.getItem('snake_user');
+                const savedToken = localStorage.getItem('snake_token');
+                if (savedUser && savedToken) {
+                    this.currentUser = JSON.parse(savedUser);
+                    this.token = savedToken;
+                    this.updateUI();
+                }
+            }
+
+            saveAuthState(user, token) {
+                this.currentUser = user;
+                this.token = token;
+                localStorage.setItem('snake_user', JSON.stringify(user));
+                localStorage.setItem('snake_token', token);
+                this.updateUI();
+            }
+
+            clearAuthState() {
+                this.currentUser = null;
+                this.token = null;
+                localStorage.removeItem('snake_user');
+                localStorage.removeItem('snake_token');
+                this.updateUI();
+            }
+
+            updateUI() {
+                const userInfo = document.getElementById('userInfo');
+                if (this.currentUser) {
+                    userInfo.innerHTML = `
+                        <div class="user-profile">
+                            <span class="username-display">${this.currentUser.username}</span>
+                            <span class="user-score">BEST: <span id="userBestScoreDisplay">${this.currentUser.bestScore ? this.currentUser.bestScore.toLocaleString() : '0'}</span></span>
+                        </div>
+                        <button id="logoutBtn" class="auth-btn">LOGOUT</button>
+                        <button id="leaderboardBtn" class="auth-btn">LEADERBOARD</button>
+                    `;
+                    document.getElementById('logoutBtn').addEventListener('click', () => this.logout());
+                    this.loadUserBestScore();
+                } else {
+                    userInfo.innerHTML = `
+                        <button id="loginBtn" class="auth-btn">LOGIN</button>
+                        <button id="leaderboardBtn" class="auth-btn">LEADERBOARD</button>
+                    `;
+                }
+                // Re-attach event listeners
+                this.attachEventListeners();
+            }
+
+            async loadUserBestScore() {
+                if (!this.currentUser) return;
+
+                try {
+                    const api = new ApiService();
+                    const stats = await api.getUserStats();
+                    if (stats && stats.highest_score) {
+                        const bestScoreEl = document.getElementById('userBestScoreDisplay');
+                        if (bestScoreEl) {
+                            bestScoreEl.textContent = stats.highest_score.toLocaleString();
+                        }
+                        // Also update the best score in localStorage
+                        this.currentUser.bestScore = stats.highest_score;
+                        localStorage.setItem('snake_user', JSON.stringify(this.currentUser));
+                    }
+                } catch (error) {
+                    console.error('Failed to load user best score:', error);
+                }
+            }
+
+            logout() {
+                this.clearAuthState();
+                showMessage('Logged out successfully', 'success');
+            }
+
+            attachEventListeners() {
+                const loginBtn = document.getElementById('loginBtn');
+                const leaderboardBtn = document.getElementById('leaderboardBtn');
+
+                if (loginBtn) {
+                    loginBtn.addEventListener('click', () => showAuthModal());
+                }
+                if (leaderboardBtn) {
+                    leaderboardBtn.addEventListener('click', () => showLeaderboardModal());
+                }
+            }
+
+            async validateToken() {
+                if (!this.token) return false;
+
+                try {
+                    const api = new ApiService();
+                    const user = await api.getCurrentUser();
+                    return !!user;
+                } catch (error) {
+                    console.error('Token validation error:', error);
+                    return false;
+                }
+            }
+
+            async refreshToken() {
+                // Backend doesn't have refresh endpoint, so we just return false
+                return false;
+            }
+        }
+
+        // API Service
+        class ApiService {
+            constructor(baseUrl = 'http://localhost:3000') {
+                this.baseUrl = baseUrl;
+                this.authManager = new AuthManager();
+                this.maxRetries = 3;
+                this.retryDelay = 1000; // 1 second
+            }
+
+            async fetchWithRetry(url, options, retries = this.maxRetries) {
+                try {
+                    const response = await fetch(url, options);
+
+                    // Handle specific status codes
+                    if (response.status === 401 && this.authManager.token) {
+                        // Clear auth state for unauthorized
+                        this.authManager.clearAuthState();
+                        throw new Error('Session expired. Please login again.');
+                    }
+
+                    if (response.status === 403) {
+                        throw new Error('Access forbidden. You may not have permission for this action.');
+                    }
+
+                    if (response.status === 404) {
+                        throw new Error('Resource not found.');
+                    }
+
+                    if (response.status === 422) {
+                        // Validation error - get details from response
+                        const data = await response.json().catch(() => ({}));
+                        throw new Error(data.message || 'Validation failed. Please check your input.');
+                    }
+
+                    // If server error, retry
+                    if (response.status >= 500 && retries > 0) {
+                        await this.delay(this.retryDelay);
+                        return this.fetchWithRetry(url, options, retries - 1);
+                    }
+
+                    // For other non-2xx responses, throw error with message
+                    if (!response.ok) {
+                        const data = await response.json().catch(() => ({}));
+                        throw new Error(data.message || `Request failed with status ${response.status}`);
+                    }
+
+                    return response;
+                } catch (error) {
+                    // Network errors or other fetch errors
+                    if (retries > 0 && !error.message.includes('Session expired')) {
+                        await this.delay(this.retryDelay);
+                        return this.fetchWithRetry(url, options, retries - 1);
+                    }
+                    throw error;
+                }
+            }
+
+            delay(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+
+            async register(username, email, password) {
+                try {
+                    const response = await this.fetchWithRetry(`${this.baseUrl}/api/auth/register`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, email, password })
+                    });
+
+                    const data = await response.json();
+                    return data;
+                } catch (error) {
+                    throw handleApiError(error, 'registration');
+                }
+            }
+
+            async login(email, password) {
+                try {
+                    const response = await this.fetchWithRetry(`${this.baseUrl}/api/auth/login`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+
+                    const data = await response.json();
+                    return data;
+                } catch (error) {
+                    throw handleApiError(error, 'login');
+                }
+            }
+
+            async submitScore(score, snakeLength, gameDuration = 0) {
+                if (!this.authManager.token) return null;
+
+                try {
+                    const response = await this.fetchWithRetry(`${this.baseUrl}/api/scores`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${this.authManager.token}`
+                        },
+                        body: JSON.stringify({
+                            score,
+                            snake_length: snakeLength,
+                            game_duration: gameDuration
+                        })
+                    });
+
+                    const data = await response.json();
+                    return data;
+                } catch (error) {
+                    throw handleApiError(error, 'score submission');
+                }
+            }
+
+            async getGlobalLeaderboard(limit = 20) {
+                try {
+                    const response = await this.fetchWithRetry(`${this.baseUrl}/api/scores/leaderboard?limit=${limit}`);
+                    const data = await response.json();
+                    return data;
+                } catch (error) {
+                    throw handleApiError(error, 'leaderboard fetch');
+                }
+            }
+
+            async getPersonalLeaderboard(limit = 10) {
+                if (!this.authManager.token) return [];
+
+                try {
+                    const response = await this.fetchWithRetry(`${this.baseUrl}/api/scores/history?limit=${limit}`, {
+                        headers: { 'Authorization': `Bearer ${this.authManager.token}` }
+                    });
+                    const data = await response.json();
+                    return data;
+                } catch (error) {
+                    throw handleApiError(error, 'personal scores fetch');
+                }
+            }
+
+            async getUserStats() {
+                if (!this.authManager.token) return null;
+
+                try {
+                    const response = await this.fetchWithRetry(`${this.baseUrl}/api/scores/stats`, {
+                        headers: { 'Authorization': `Bearer ${this.authManager.token}` }
+                    });
+                    const data = await response.json();
+                    return data;
+                } catch (error) {
+                    throw handleApiError(error, 'user stats fetch');
+                }
+            }
+
+            async getCurrentUser() {
+                if (!this.authManager.token) return null;
+
+                try {
+                    const response = await this.fetchWithRetry(`${this.baseUrl}/api/auth/me`, {
+                        headers: { 'Authorization': `Bearer ${this.authManager.token}` }
+                    });
+                    const data = await response.json();
+                    return data;
+                } catch (error) {
+                    throw handleApiError(error, 'get current user');
+                }
+            }
+        }
+
+        // UI Helpers
+        function showMessage(message, type = 'info') {
+            const messageEl = document.getElementById('authMessage');
+            messageEl.textContent = message;
+            messageEl.className = `auth-message ${type}`;
+
+            // Auto-hide after 5 seconds for success/info, 8 seconds for errors
+            const hideTime = type === 'error' ? 8000 : 5000;
+            setTimeout(() => {
+                messageEl.className = 'auth-message';
+            }, hideTime);
+        }
+
+        function showLoading(show) {
+            const submitButtons = document.querySelectorAll('.submit-btn');
+            submitButtons.forEach(btn => {
+                if (show) {
+                    btn.disabled = true;
+                    btn.innerHTML = '<span class="loading">⏳</span> PROCESSING...';
+                } else {
+                    btn.disabled = false;
+                    const formId = btn.closest('form').id;
+                    btn.textContent = formId === 'loginForm' ? 'LOGIN' : 'REGISTER';
+                }
+            });
+        }
+
+        function showAuthModal() {
+            document.getElementById('authModal').classList.add('show');
+            switchTab('login');
+        }
+
+        function hideAuthModal() {
+            document.getElementById('authModal').classList.remove('show');
+            document.getElementById('authMessage').className = 'auth-message';
+        }
+
+        function showLeaderboardModal() {
+            document.getElementById('leaderboardModal').classList.add('show');
+            loadLeaderboardData();
+        }
+
+        function hideLeaderboardModal() {
+            document.getElementById('leaderboardModal').classList.remove('show');
+        }
+
+        function switchTab(tabName) {
+            // Update tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+
+            // Update forms
+            document.querySelectorAll('.auth-form').forEach(form => {
+                form.classList.toggle('active', form.id === `${tabName}Form`);
+            });
+
+            // Update modal title
+            document.getElementById('modalTitle').textContent = tabName.toUpperCase();
+
+            // Clear form
+            document.getElementById('authMessage').className = 'auth-message';
+        }
+
+        function switchLeaderboardTab(boardType) {
+            document.querySelectorAll('.leaderboard-tabs .tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.board === boardType);
+            });
+
+            document.getElementById('globalLeaderboard').style.display =
+                boardType === 'global' ? 'block' : 'none';
+            document.getElementById('personalLeaderboard').style.display =
+                boardType === 'personal' ? 'block' : 'none';
+        }
+
+        async function loadLeaderboardData() {
+            const api = new ApiService();
+
+            // Show loading state
+            showLeaderboardLoading(true);
+
+            try {
+                // Load global leaderboard
+                const globalScores = await api.getGlobalLeaderboard();
+                renderLeaderboard('globalScores', globalScores, 'global');
+
+                // Load personal scores if logged in
+                if (api.authManager.currentUser) {
+                    try {
+                        const personalScores = await api.getPersonalLeaderboard();
+                        renderLeaderboard('personalScores', personalScores, 'personal');
+                    } catch (error) {
+                        console.error('Failed to load personal scores:', error);
+                        renderLeaderboard('personalScores', [], 'personal');
+                    }
+
+                    // Load user stats
+                    try {
+                        const userStats = await api.getUserStats();
+                        if (userStats) {
+                            document.getElementById('userRank').textContent = userStats.rank || '-';
+                            document.getElementById('userBestScore').textContent = userStats.highest_score ? userStats.highest_score.toLocaleString() : '0';
+                        }
+                    } catch (error) {
+                        console.error('Failed to load user stats:', error);
+                        document.getElementById('userRank').textContent = '-';
+                        document.getElementById('userBestScore').textContent = '0';
+                    }
+                } else {
+                    document.getElementById('userRank').textContent = '-';
+                    document.getElementById('userBestScore').textContent = '0';
+                    renderLeaderboard('personalScores', [], 'personal');
+                }
+            } catch (error) {
+                // Error is already handled by handleApiError
+                showLeaderboardError();
+            } finally {
+                showLeaderboardLoading(false);
+            }
+        }
+
+        function showLeaderboardLoading(show) {
+            const containers = ['globalScores', 'personalScores'];
+            containers.forEach(id => {
+                const container = document.getElementById(id);
+                if (container) {
+                    if (show) {
+                        container.innerHTML = '<div class="leaderboard-row"><div class="loading" style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: #00ccff;">Loading...</div></div>';
+                    }
+                }
+            });
+        }
+
+        function showLeaderboardError() {
+            const containers = ['globalScores', 'personalScores'];
+            containers.forEach(id => {
+                const container = document.getElementById(id);
+                if (container && container.innerHTML.includes('Loading...')) {
+                    container.innerHTML = '<div class="leaderboard-row"><div class="error" style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: #ff006e;">Failed to load data</div></div>';
+                }
+            });
+        }
+
+        function renderLeaderboard(containerId, scores, type) {
+            const container = document.getElementById(containerId);
+            if (!scores || scores.length === 0) {
+                container.innerHTML = '<div class="leaderboard-row"><div class="no-scores" style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: #00ccff;">No scores yet</div></div>';
+                return;
+            }
+
+            const currentUserId = new AuthManager().currentUser?.id;
+
+            container.innerHTML = scores.map((score, index) => {
+                const isCurrentUser = score.user_id === currentUserId || score.username === new AuthManager().currentUser?.username;
+                const rowClass = isCurrentUser ? 'leaderboard-row highlight' : 'leaderboard-row';
+                const rank = type === 'global' ? (score.rank || index + 1) : index + 1;
+                const rankClass = rank <= 3 ? `rank-top-${rank}` : '';
+
+                if (type === 'global') {
+                    return `
+                        <div class="${rowClass} ${rankClass}">
+                            <div class="rank">
+                                ${rank <= 3 ? getRankIcon(rank) : `#${rank}`}
+                            </div>
+                            <div class="username">${score.username || 'Anonymous'}</div>
+                            <div class="score">${score.score ? score.score.toLocaleString() : '0'}</div>
+                            <div class="snake-length">${score.snake_length || score.snakeLength || '1'}</div>
+                            <div class="date">${formatDate(score.created_at || score.createdAt)}</div>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="${rowClass}">
+                            <div class="rank">#${rank}</div>
+                            <div class="score">${score.score ? score.score.toLocaleString() : '0'}</div>
+                            <div class="snake-length">${score.snake_length || score.snakeLength || '1'}</div>
+                            <div class="date">${formatDate(score.created_at || score.createdAt)}</div>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        function getRankIcon(rank) {
+            const icons = ['🥇', '🥈', '🥉'];
+            return icons[rank - 1] || `#${rank}`;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffMs = now - date;
+            const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+            if (diffDays === 0) {
+                return 'Today';
+            } else if (diffDays === 1) {
+                return 'Yesterday';
+            } else if (diffDays < 7) {
+                return `${diffDays}d ago`;
+            } else {
+                return date.toLocaleDateString();
+            }
+        }
+
+        function showGameOverMessage(message, type = 'info') {
+            const messageEl = document.getElementById('gameOverMessage');
+            messageEl.textContent = message;
+            messageEl.className = `game-over-message ${type}`;
+
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                messageEl.className = 'game-over-message';
+            }, 5000);
+        }
+
+        // Network status detection
+        function checkNetworkStatus() {
+            return navigator.onLine;
+        }
+
+        // Show network status indicator
+        function updateNetworkStatus() {
+            const isOnline = checkNetworkStatus();
+            const statusIndicator = document.getElementById('networkStatus') || createNetworkStatusIndicator();
+
+            if (isOnline) {
+                statusIndicator.className = 'network-status online';
+                statusIndicator.title = 'Online';
+            } else {
+                statusIndicator.className = 'network-status offline';
+                statusIndicator.title = 'Offline - Some features may be unavailable';
+            }
+        }
+
+        function createNetworkStatusIndicator() {
+            const indicator = document.createElement('div');
+            indicator.id = 'networkStatus';
+            indicator.className = 'network-status';
+            indicator.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                z-index: 9998;
+                transition: all 0.3s;
+            `;
+            document.body.appendChild(indicator);
+            return indicator;
+        }
+
+        // Global error handler
+        function handleApiError(error, context = '') {
+            console.error(`API Error${context ? ` in ${context}` : ''}:`, error);
+
+            let userMessage = error.message || 'An unexpected error occurred';
+
+            // Provide more user-friendly messages for common errors
+            if (error.message.includes('Failed to fetch')) {
+                userMessage = 'Unable to connect to the server. Please check your internet connection.';
+            } else if (error.message.includes('Session expired')) {
+                userMessage = 'Your session has expired. Please login again.';
+            } else if (error.message.includes('NetworkError')) {
+                userMessage = 'Network error. Please check your connection.';
+            }
+
+            // Show error message in appropriate context
+            if (document.getElementById('authModal').classList.contains('show')) {
+                showMessage(userMessage, 'error');
+            } else if (document.getElementById('gameOverOverlay').classList.contains('show')) {
+                showGameOverMessage(userMessage, 'error');
+            } else if (document.getElementById('leaderboardModal').classList.contains('show')) {
+                showLeaderboardError();
+            } else {
+                // Fallback: show temporary notification
+                const notification = document.createElement('div');
+                notification.className = 'global-notification error';
+                notification.textContent = userMessage;
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: rgba(255, 0, 110, 0.9);
+                    color: white;
+                    padding: 1rem;
+                    border-radius: 4px;
+                    z-index: 9999;
+                    max-width: 300px;
+                    font-size: 0.8rem;
+                `;
+                document.body.appendChild(notification);
+                setTimeout(() => notification.remove(), 5000);
+            }
+
+            return userMessage;
+        }
+
+        // Initialize API service and auth manager
+        const apiService = new ApiService();
+        const authManager = new AuthManager();
+
+        // Initialize auth state on page load
+        async function initializeAuth() {
+            if (authManager.currentUser && authManager.token) {
+                try {
+                    const isValid = await authManager.validateToken();
+                    if (!isValid) {
+                        authManager.clearAuthState();
+                        showMessage('Session expired. Please login again.', 'error');
+                    } else {
+                        // Refresh user data
+                        await authManager.loadUserBestScore();
+                    }
+                } catch (error) {
+                    console.error('Auth initialization error:', error);
+                    authManager.clearAuthState();
+                }
+            }
+        }
+
+        // Periodically check user status (every 5 minutes)
+        function startUserStatusMonitor() {
+            setInterval(async () => {
+                if (authManager.currentUser && authManager.token) {
+                    try {
+                        const isValid = await authManager.validateToken();
+                        if (!isValid) {
+                            authManager.clearAuthState();
+                            showMessage('Session expired. Please login again.', 'error');
+                        }
+                    } catch (error) {
+                        console.error('User status check error:', error);
+                    }
+                }
+            }, 5 * 60 * 1000); // 5 minutes
+        }
+
+        // Setup event listeners for auth modal
+        document.addEventListener('DOMContentLoaded', () => {
+            // Tab switching
+            document.querySelectorAll('.auth-tabs .tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+            });
+
+            // Leaderboard tab switching
+            document.querySelectorAll('.leaderboard-tabs .tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchLeaderboardTab(btn.dataset.board));
+            });
+
+            // Refresh leaderboard button
+            document.getElementById('refreshLeaderboard').addEventListener('click', loadLeaderboardData);
+
+            // Close buttons
+            document.getElementById('closeModal').addEventListener('click', hideAuthModal);
+            document.getElementById('closeLeaderboard').addEventListener('click', hideLeaderboardModal);
+
+            // Close modals on overlay click
+            document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) {
+                        if (overlay.id === 'authModal') hideAuthModal();
+                        if (overlay.id === 'leaderboardModal') hideLeaderboardModal();
+                    }
+                });
+            });
+
+            // Form submissions
+            document.getElementById('loginForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('loginUsername').value.trim();
+                const password = document.getElementById('loginPassword').value;
+
+                showLoading(true);
+                try {
+                    const result = await apiService.login(email, password);
+                    authManager.saveAuthState(result.user, result.token);
+                    showMessage('Login successful! Welcome back!', 'success');
+                    setTimeout(hideAuthModal, 1500);
+                } catch (error) {
+                    // Error is already handled by handleApiError
+                } finally {
+                    showLoading(false);
+                }
+            });
+
+            document.getElementById('registerForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const username = document.getElementById('registerUsername').value.trim();
+                const email = document.getElementById('registerEmail').value.trim();
+                const password = document.getElementById('registerPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+
+                // Basic client-side validation
+                if (username.length < 3) {
+                    showMessage('Username must be at least 3 characters', 'error');
+                    return;
+                }
+
+                if (!email.includes('@')) {
+                    showMessage('Please enter a valid email address', 'error');
+                    return;
+                }
+
+                if (password.length < 6) {
+                    showMessage('Password must be at least 6 characters', 'error');
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    showMessage('Passwords do not match', 'error');
+                    return;
+                }
+
+                showLoading(true);
+                try {
+                    const result = await apiService.register(username, email, password);
+                    authManager.saveAuthState(result.user, result.token);
+                    showMessage('Registration successful! Welcome to Snake Game!', 'success');
+                    setTimeout(hideAuthModal, 1500);
+                } catch (error) {
+                    // Error is already handled by handleApiError
+                } finally {
+                    showLoading(false);
+                }
+            });
+
+            // Initialize auth UI
+            authManager.attachEventListeners();
+
+            // Initialize auth state
+            initializeAuth();
+
+            // Start user status monitoring
+            startUserStatusMonitor();
+        });
+
+        const GRID_SIZE = 20;
+        let game;
+        let gameRunning = false;
+        let gameStarted = false;
+        let gameStartTime = 0;
+        let gameTimer = null;
+
+        async function run() {
+            await init();
+            game = new SnakeGame(GRID_SIZE, GRID_SIZE);
+            
+            const canvas = document.getElementById('gameCanvas');
+            const ctx = canvas.getContext('2d');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const lengthDisplay = document.getElementById('lengthDisplay');
+            const gameOverOverlay = document.getElementById('gameOverOverlay');
+            const finalScoreDisplay = document.getElementById('finalScore');
+            const startBtn = document.getElementById('startBtn');
+            const resetBtn = document.getElementById('resetBtn');
+
+            const CELL_SIZE = canvas.width / GRID_SIZE;
+
+            // Game loop
+            const gameLoop = setInterval(() => {
+                if (gameRunning && gameStarted) {
+                    game.update();
+                }
+
+                // Render
+                ctx.fillStyle = '#0a0e27';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Draw grid
+                ctx.strokeStyle = 'rgba(0, 255, 136, 0.1)';
+                ctx.lineWidth = 0.5;
+                for (let i = 0; i <= GRID_SIZE; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(i * CELL_SIZE, 0);
+                    ctx.lineTo(i * CELL_SIZE, canvas.height);
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.moveTo(0, i * CELL_SIZE);
+                    ctx.lineTo(canvas.width, i * CELL_SIZE);
+                    ctx.stroke();
+                }
+
+                // Draw snake
+                for (let i = 0; i < game.get_snake_length(); i++) {
+                    const x = game.get_snake_x(i);
+                    const y = game.get_snake_y(i);
+                    
+                    if (i === 0) {
+                        // Head
+                        ctx.fillStyle = '#00ff88';
+                        ctx.shadowColor = '#00ff88';
+                        ctx.shadowBlur = 10;
+                    } else {
+                        // Body
+                        ctx.fillStyle = `rgba(0, 255, 136, ${0.3 + (i / game.get_snake_length()) * 0.7})`;
+                        ctx.shadowBlur = 0;
+                    }
+                    
+                    ctx.fillRect(
+                        x * CELL_SIZE + 1,
+                        y * CELL_SIZE + 1,
+                        CELL_SIZE - 2,
+                        CELL_SIZE - 2
+                    );
+                }
+                ctx.shadowBlur = 0;
+
+                // Draw food
+                const foodX = game.get_food_x();
+                const foodY = game.get_food_y();
+                ctx.fillStyle = '#ff006e';
+                ctx.shadowColor = '#ff006e';
+                ctx.shadowBlur = 15;
+                ctx.beginPath();
+                ctx.arc(
+                    foodX * CELL_SIZE + CELL_SIZE / 2,
+                    foodY * CELL_SIZE + CELL_SIZE / 2,
+                    CELL_SIZE / 2 - 2,
+                    0,
+                    Math.PI * 2
+                );
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                // Update UI
+                scoreDisplay.textContent = game.get_score();
+                lengthDisplay.textContent = game.get_snake_length();
+
+                // Check game over
+                if (game.is_game_over()) {
+                    gameRunning = false;
+                    const finalScore = game.get_score();
+                    const snakeLength = game.get_snake_length();
+                    const gameDuration = gameStartTime > 0 ? Math.floor((Date.now() - gameStartTime) / 1000) : 0;
+
+                    finalScoreDisplay.textContent = finalScore;
+                    gameOverOverlay.classList.add('show');
+
+                    // Stop game timer
+                    if (gameTimer) {
+                        clearInterval(gameTimer);
+                        gameTimer = null;
+                    }
+
+                    // Submit score if user is logged in and score > 0
+                    if (authManager.currentUser && finalScore > 0) {
+                        setTimeout(async () => {
+                            try {
+                                const result = await apiService.submitScore(finalScore, snakeLength, gameDuration);
+                                if (result) {
+                                    console.log('Score submitted successfully:', result);
+                                    // Update user's best score display
+                                    authManager.loadUserBestScore();
+                                    // Show success message
+                                    showGameOverMessage('Score submitted to leaderboard!', 'success');
+                                    // Refresh leaderboard if it's open
+                                    if (document.getElementById('leaderboardModal').classList.contains('show')) {
+                                        loadLeaderboardData();
+                                    }
+                                }
+                            } catch (error) {
+                                // Error is already handled by handleApiError
+                            }
+                        }, 1000);
+                    } else if (!authManager.currentUser && finalScore > 0) {
+                        // Show message encouraging login
+                        showGameOverMessage('Login to save your score to the leaderboard!', 'info');
+                    }
+                }
+            }, 100);
+
+            // Keyboard controls
+            document.addEventListener('keydown', (e) => {
+                switch(e.key.toUpperCase()) {
+                    case 'ARROWUP':
+                    case 'W':
+                        e.preventDefault();
+                        game.set_direction(Direction.Up);
+                        break;
+                    case 'ARROWDOWN':
+                    case 'S':
+                        e.preventDefault();
+                        game.set_direction(Direction.Down);
+                        break;
+                    case 'ARROWLEFT':
+                    case 'A':
+                        e.preventDefault();
+                        game.set_direction(Direction.Left);
+                        break;
+                    case 'ARROWRIGHT':
+                    case 'D':
+                        e.preventDefault();
+                        game.set_direction(Direction.Right);
+                        break;
+                    case ' ':
+                        e.preventDefault();
+                        if (!gameStarted) {
+                            gameRunning = true;
+                            gameStarted = true;
+                            gameOverOverlay.classList.remove('show');
+                        }
+                        break;
+                }
+            });
+
+            startBtn.addEventListener('click', () => {
+                if (!gameStarted) {
+                    gameRunning = true;
+                    gameStarted = true;
+                    gameStartTime = Date.now();
+                    gameOverOverlay.classList.remove('show');
+
+                    // Start game timer
+                    if (gameTimer) clearInterval(gameTimer);
+                    gameTimer = setInterval(() => {
+                        if (gameRunning && gameStarted) {
+                            const elapsed = Math.floor((Date.now() - gameStartTime) / 1000);
+                            // You could display this somewhere if needed
+                        }
+                    }, 1000);
+                }
+            });
+
+            resetBtn.addEventListener('click', () => {
+                game.reset();
+                gameRunning = false;
+                gameStarted = false;
+                gameStartTime = 0;
+                if (gameTimer) {
+                    clearInterval(gameTimer);
+                    gameTimer = null;
+                }
+                gameOverOverlay.classList.remove('show');
+            });
+
+            // Game over buttons
+            document.getElementById('playAgainBtn').addEventListener('click', () => {
+                game.reset();
+                gameRunning = false;
+                gameStarted = false;
+                gameStartTime = 0;
+                if (gameTimer) {
+                    clearInterval(gameTimer);
+                    gameTimer = null;
+                }
+                gameOverOverlay.classList.remove('show');
+                // Auto-start new game
+                setTimeout(() => {
+                    gameRunning = true;
+                    gameStarted = true;
+                    gameStartTime = Date.now();
+                }, 300);
+            });
+
+            document.getElementById('viewLeaderboardBtn').addEventListener('click', () => {
+                gameOverOverlay.classList.remove('show');
+                showLeaderboardModal();
+            });
+        }
+
+        run().catch(console.error);
+    </script>
+</body>
+</html>

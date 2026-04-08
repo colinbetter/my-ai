@@ -1,0 +1,13 @@
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\url-0ab4969c65b3c3ea.d: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\host.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\origin.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\parser.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\path_segments.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\slicing.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\quirks.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\liburl-0ab4969c65b3c3ea.rlib: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\host.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\origin.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\parser.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\path_segments.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\slicing.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\quirks.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\liburl-0ab4969c65b3c3ea.rmeta: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\host.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\origin.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\parser.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\path_segments.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\slicing.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\quirks.rs
+
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\lib.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\host.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\origin.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\parser.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\path_segments.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\slicing.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\url-2.5.8\src\quirks.rs:

@@ -1,0 +1,11 @@
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\futures_core-1baf76ba558868ac.d: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\future.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\stream.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\task\mod.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\task\poll.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\task\__internal\mod.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\task\__internal\atomic_waker.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\libfutures_core-1baf76ba558868ac.rmeta: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\future.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\stream.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\task\mod.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\task\poll.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\task\__internal\mod.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\task\__internal\atomic_waker.rs
+
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\lib.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\future.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\stream.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\task\mod.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\task\poll.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\task\__internal\mod.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-core-0.3.32\src\task\__internal\atomic_waker.rs:

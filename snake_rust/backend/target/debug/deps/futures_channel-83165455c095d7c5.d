@@ -1,0 +1,10 @@
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\futures_channel-83165455c095d7c5.d: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\lock.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\mpsc\mod.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\mpsc\queue.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\mpsc\sink_impl.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\oneshot.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\libfutures_channel-83165455c095d7c5.rmeta: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\lock.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\mpsc\mod.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\mpsc\queue.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\mpsc\sink_impl.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\oneshot.rs
+
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\lib.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\lock.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\mpsc\mod.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\mpsc\queue.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\mpsc\sink_impl.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\futures-channel-0.3.32\src\oneshot.rs:

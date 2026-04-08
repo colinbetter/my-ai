@@ -1,0 +1,13 @@
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\sha2-c3a08da9702fb5d0.d: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\core_api.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha256.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha512.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\consts.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha256\soft.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha256\x86.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha512\soft.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha512\x86.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\libsha2-c3a08da9702fb5d0.rmeta: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\core_api.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha256.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha512.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\consts.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha256\soft.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha256\x86.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha512\soft.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha512\x86.rs
+
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\lib.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\core_api.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha256.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha512.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\consts.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha256\soft.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha256\x86.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha512\soft.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\sha2-0.10.9\src\sha512\x86.rs:

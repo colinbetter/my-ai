@@ -1,0 +1,97 @@
+# ============================================================================
+# Snake Game Frontend - Cargo Configuration
+# ============================================================================
+#
+# This file defines the Rust project metadata, dependencies, and build settings
+# for the Snake game frontend compiled to WebAssembly.
+#
+# Rust Edition 2021:
+# - Latest stable Rust edition with modern features
+# - Non-breaking changes between editions
+# - Better async/await support and error handling
+#
+# Build Output:
+# - crate-type = ["cdylib"] creates a C-style dynamic library
+# - This is required for WebAssembly modules
+# - Compiled to snake_game_bg.wasm in pkg/ directory
+
+[package]
+name = "snake_game"                    # Crate name (imported as SnakeGame in JS)
+version = "0.1.0"                      # Semantic versioning
+edition = "2021"                       # Rust edition (modern features)
+
+# Library configuration
+[lib]
+crate-type = ["cdylib"]                # Build as C dynamic library (required for WASM)
+
+# ============================================================================
+# Dependencies - External Rust Crates
+# ============================================================================
+#
+# Key dependencies for WebAssembly development:
+# - wasm-bindgen: Rust to JavaScript interoperability
+# - js-sys: JavaScript types in Rust
+# - web-sys: Web browser APIs
+# - rand: Random number generation
+# - serde: JSON serialization/deserialization
+
+[dependencies]
+# WebAssembly Interop
+# =============================================================================
+
+wasm-bindgen = "0.2"                    # Rust to JS bindings
+    # Exports Rust functions to JavaScript
+    # Handles memory management between Rust and JS
+    # Provides macros like #[wasm_bindgen]
+
+js-sys = "0.3"                         # JavaScript types in Rust
+    # Access JavaScript globals (Array, Date, etc.)
+    # Use JS functions from Rust code
+    # Part of wasm-bindgen ecosystem
+
+web-sys = "0.3"                         # Web browser APIs in Rust
+    # Access DOM APIs (Canvas, WebSocket, etc.)
+    # Other web platform APIs
+    # Requires specific feature flags for each API
+
+# Utilities
+# =============================================================================
+
+rand = { version = "0.8", features = ["small_rng"] }
+    # Random number generation for food placement
+    # "small_rng" feature: Faster, lightweight RNG for WASM
+    # Alternative to system RNG (not available in browser)
+
+serde = { version = "1.0", features = ["derive"] }
+    # JSON serialization/deserialization
+    # "derive" feature: Automatically derives Serialize/Deserialize
+    # Enables converting structs to/from JSON
+
+serde_json = "1.0"                     # JSON parsing library
+    # Convert between Rust values and JSON strings
+    # Used for data exchange with JavaScript
+
+# ============================================================================
+# Release Profile - Optimized Production Build
+# ============================================================================
+#
+# Configures compilation for production deployment:
+# - Maximum optimization for performance
+# - Smaller binary size
+# - Fast execution speed
+
+[profile.release]
+opt-level = "z"                        # Maximum optimization (size over speed)
+    # "z": Optimize for size
+    # "s": Optimize for size but allow some optimizations
+    # "3": Maximum optimization (balance between speed/size)
+
+lto = true                             # Link-Time Optimization
+    # Optimizes across all crates in the crate graph
+    # Reduces code size and improves performance
+    # Enables cross-crate optimizations
+
+codegen-units = 1                      # Single codegen unit
+    # Improves optimization (LTO works better with single unit)
+    # Increases compile time but produces better code
+    # Important for WebAssembly size

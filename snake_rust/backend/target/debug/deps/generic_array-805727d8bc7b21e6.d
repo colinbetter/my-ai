@@ -1,0 +1,11 @@
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\generic_array-805727d8bc7b21e6.d: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\hex.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\impls.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\arr.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\functional.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\iter.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\sequence.rs
+
+D:\dev_data\ClaudeCode\snake_rust\backend\target\debug\deps\libgeneric_array-805727d8bc7b21e6.rmeta: C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\lib.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\hex.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\impls.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\arr.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\functional.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\iter.rs C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\sequence.rs
+
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\lib.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\hex.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\impls.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\arr.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\functional.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\iter.rs:
+C:\Users\hxing\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\generic-array-0.14.7\src\sequence.rs:
